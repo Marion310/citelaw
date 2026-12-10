@@ -33,7 +33,7 @@ services:
       - key: CITELAW_ADMIN_PASSWORD
         sync: false
       - key: CITELAW_CORPUS_URL
-        sync: false
+        value: https://github.com/Marion310/citelaw/releases/download/v1.0.0/citelaw-corpus.tar.gz
     disk:
       name: data
       mountPath: /var/data
