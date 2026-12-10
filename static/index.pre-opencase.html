@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Citelaw is a source-grounded legal research workspace for public case law, federal regulations, and the Federal Register.">
+  <title>Citelaw — Research with authority</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 6h14M5 6l-3 7h6L5 6Zm14 0-3 7h6l-3-7ZM2 13c0 2 1.5 3 3 3s3-1 3-3M16 13c0 2 1.5 3 3 3s3-1 3-3M8 21h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-4M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 19h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#research" aria-label="Citelaw home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-scale"/></svg></span>
+        <span>citelaw</span>
+      </a>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#research" data-route="research"><svg class="icon"><use href="#i-search"/></svg><span>Research</span></a>
+        <a class="nav-item" href="#library" data-route="library"><svg class="icon"><use href="#i-book"/></svg><span>Library</span></a>
+        <a class="nav-item" href="#projects" data-route="projects"><svg class="icon"><use href="#i-folder"/></svg><span>Projects</span><span class="nav-count" id="project-count">1</span></a>
+        <a class="nav-item" href="#citations" data-route="citations"><svg class="icon"><use href="#i-check"/></svg><span>Citation check</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="source-status-card">
+        <div class="status-heading"><span class="status-dot"></span> Public sources connected</div>
+        <p>Cases, codes, regulations, rules, dockets, and open research.</p>
+        <a href="#library">View coverage <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="sidebar-legal">Legal information, not legal advice.<br>Always read the cited authority.</div>
+    </aside>
+    <button class="sidebar-scrim" data-action="close-sidebar" aria-label="Close navigation"></button>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" data-action="open-sidebar" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
+          <div class="breadcrumb"><span>Citelaw</span><span class="crumb-sep">/</span><strong id="page-title">Research</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="local-badge"><span class="status-dot"></span> Saved in this browser</span>
+          <div class="avatar" title="Local research workspace">You</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page" id="page-research">
+          <div class="research-hero" id="research-hero">
+            <div class="hero-copy">
+              <div class="eyebrow">PRIMARY LAW · VERIFIABLE SOURCES</div>
+              <h1>Research with<br><em>authority.</em></h1>
+              <p>Search U.S. Supreme Court opinions, the U.S. Code, state law, federal regulations, court rules, dockets, and open secondary sources—then save the authorities that matter.</p>
+            </div>
+            <form class="search-shell" id="search-form">
+              <svg class="icon search-icon"><use href="#i-search"/></svg>
+              <input id="search-input" type="search" autocomplete="off" maxlength="200" placeholder="Search a legal issue, case name, or citation…" aria-label="Search legal sources">
+              <button class="search-submit" type="submit">Research <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </form>
+            <div class="search-options">
+              <div class="filter-chips" role="group" aria-label="Search sources">
+                <button class="filter-chip active" data-action="set-filter" data-filter="all">All sources</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="cases">Case law</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="statutes">U.S. Code</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="state_law">State &amp; local</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="regulations">Regulations</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="register">Federal Register</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="rules">Court rules</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="dockets">Dockets</button>
+                <button class="filter-chip" data-action="set-filter" data-filter="secondary">Secondary</button>
+              </div>
+              <span class="keyboard-hint"><kbd>/</kbd> to search</span>
+            </div>
+            <div class="suggestions">
+              <span>Explore:</span>
+              <button data-action="suggestion" data-query="fourth amendment digital privacy">Digital privacy</button>
+              <button data-action="suggestion" data-query="school segregation equal protection">Equal protection</button>
+              <button data-action="suggestion" data-query="34 CFR 300.320">34 CFR § 300.320</button>
+              <button data-action="suggestion" data-query="administrative agency deference">Agency deference</button>
+            </div>
+          </div>
+
+          <div id="research-home">
+            <div class="coverage-strip">
+              <div class="coverage-item"><span class="coverage-icon blue"><svg class="icon"><use href="#i-scale"/></svg></span><div><strong>572 volumes</strong><span>U.S. Reports archive</span></div></div>
+              <div class="coverage-item"><span class="coverage-icon blue"><svg class="icon"><use href="#i-book"/></svg></span><div><strong id="uscode-section-count">59,789 sections</strong><span>Current U.S. Code</span></div></div>
+              <div class="coverage-item"><span class="coverage-icon green"><svg class="icon"><use href="#i-book"/></svg></span><div><strong>50 titles</strong><span>Current eCFR search</span></div></div>
+              <div class="coverage-item"><span class="coverage-icon amber"><svg class="icon"><use href="#i-globe"/></svg></span><div><strong>Live index</strong><span>Federal Register search</span></div></div>
+              <div class="coverage-item"><span class="coverage-icon violet"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Source-first</strong><span>Every result links out</span></div></div>
+            </div>
+
+            <div class="section-heading">
+              <div><span class="section-kicker">START RESEARCHING</span><h2>Browse landmark authorities</h2></div>
+              <a href="#library" class="text-link">Open library <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            </div>
+            <div class="landmark-grid" id="home-landmarks"></div>
+
+            <div class="research-principles">
+              <div class="principle"><span class="principle-number">01</span><h3>Find primary law</h3><p>Search cases, codes, regulations, court rules, and federal dockets from public sources.</p></div>
+              <div class="principle"><span class="principle-number">02</span><h3>Check the authority</h3><p>Open the opinion or regulation. Verify citations and read the surrounding context.</p></div>
+              <div class="principle"><span class="principle-number">03</span><h3>Build your research</h3><p>Save authorities and notes into projects. Export a clean research memo anytime.</p></div>
+            </div>
+          </div>
+
+          <div id="search-results" hidden>
+            <div class="results-header">
+              <div><button class="back-link" data-action="clear-search"><svg class="icon"><use href="#i-arrow-right"/></svg> New research</button><h2 id="results-title">Results</h2><p id="results-subtitle"></p></div>
+              <div class="results-tabs" role="tablist">
+                <button class="result-tab active" data-action="result-tab" data-filter="all">All</button>
+                <button class="result-tab" data-action="result-tab" data-filter="cases">Cases <span id="tab-count-cases">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="statutes">U.S. Code <span id="tab-count-statutes">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="state_law">State/local <span id="tab-count-state_law">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="regulations">Regulations <span id="tab-count-regulations">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="register">Register <span id="tab-count-register">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="rules">Rules <span id="tab-count-rules">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="dockets">Dockets <span id="tab-count-dockets">0</span></button>
+                <button class="result-tab" data-action="result-tab" data-filter="secondary">Secondary <span id="tab-count-secondary">0</span></button>
+              </div>
+            </div>
+            <div class="results-layout">
+              <div class="results-list" id="results-list"></div>
+              <aside class="digest-panel" id="digest-panel"></aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-library" hidden>
+          <div class="page-heading">
+            <div><span class="section-kicker">PUBLIC LEGAL MATERIALS</span><h1>Source library</h1><p>Explore the collections behind your research. Search and document retrieval use the original public providers wherever possible.</p></div>
+          </div>
+          <div class="source-grid" id="source-grid"></div>
+
+          <div class="volume-browser">
+            <div class="volume-copy">
+              <span class="section-kicker">U.S. REPORTS ARCHIVE</span>
+              <h2>Browse a volume</h2>
+              <p>Load any available volume from 1 to 572. Filter by case name or citation, then open the full opinion.</p>
+            </div>
+            <form id="volume-form" class="volume-form">
+              <label for="volume-input">Volume number</label>
+              <div><input id="volume-input" type="number" min="1" max="572" value="347" inputmode="numeric"><button class="button primary" type="submit">Load volume</button></div>
+            </form>
+          </div>
+          <div id="volume-results"></div>
+
+          <div class="volume-browser reporter-browser">
+            <div class="volume-copy">
+              <span class="section-kicker">STATE CASE LAW</span>
+              <h2>Browse a reporter</h2>
+              <p>401 Caselaw Access Project reporters covering state, regional, and federal case law. Select a reporter and volume to browse opinions.</p>
+            </div>
+            <form id="reporter-form" class="reporter-form">
+              <label>Reporter<select id="reporter-select"></select></label>
+              <label>Volume<select id="reporter-volume-select"></select></label>
+              <button class="button primary" type="submit">Load volume</button>
+            </form>
+          </div>
+          <div id="reporter-volume-results"></div>
+
+          <div class="volume-browser uscode-browser">
+            <div class="volume-copy">
+              <span class="section-kicker">UNITED STATES CODE</span>
+              <h2>Look up a section</h2>
+              <p>Search the current public-law release by title and section, or use the main research search for full-text queries across 59,789 sections.</p>
+            </div>
+            <form id="uscode-form" class="uscode-form">
+              <div class="uscode-fields">
+                <label>Title<input id="uscode-title-input" type="text" inputmode="numeric" placeholder="42" maxlength="3"></label>
+                <label>Section<input id="uscode-section-input" type="text" placeholder="1983" maxlength="40"></label>
+              </div>
+              <button class="button primary" type="submit">Open section</button>
+            </form>
+          </div>
+          <div id="uscode-title-list" class="uscode-title-list"></div>
+
+          <div class="section-heading state-law-heading">
+            <div><span class="section-kicker">50-STATE DIRECTORY</span><h2>State law and court rules</h2><p class="section-subtitle">Official code, regulation, legislature, and court-rule links for every state and the District of Columbia.</p></div>
+          </div>
+          <div class="state-directory-grid" id="state-directory"></div>
+
+          <div class="section-heading library-landmarks-heading">
+            <div><span class="section-kicker">CURATED STARTING POINTS</span><h2>Landmark decisions</h2></div>
+          </div>
+          <div class="landmark-grid all-landmarks" id="library-landmarks"></div>
+
+          <div class="coverage-note">
+            <div class="coverage-note-icon"><svg class="icon"><use href="#i-info"/></svg></div>
+            <div><h3>Coverage and research limits</h3><p>Citelaw indexes public and openly licensed sources. It does not include proprietary LexisNexis content, Shepard’s editorial treatment, or OpenCase’s private infrastructure and model routing. State-code full-text coverage depends on the originating public publisher and the Open Legal Codes cache. Live PACER dockets may require a PACER account and fees. Citation graphs show relationships, not whether a case remains good law.</p></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-projects" hidden>
+          <div class="page-heading split-heading">
+            <div><span class="section-kicker">YOUR RESEARCH</span><h1>Projects</h1><p>Keep authorities, source links, and research notes together. Projects are stored locally in this browser.</p></div>
+            <button class="button primary" data-action="new-project"><svg class="icon"><use href="#i-plus"/></svg> New project</button>
+          </div>
+          <div class="projects-layout">
+            <div class="project-list-panel"><div class="panel-label">All projects</div><div id="project-list"></div></div>
+            <div class="project-detail" id="project-detail"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-citations" hidden>
+          <div class="page-heading">
+            <div><span class="section-kicker">VERIFY BEFORE YOU FILE</span><h1>Citation check</h1><p>Paste a passage and check supported citations against public primary-law records. This verifies existence and source location, not whether a case supports your argument.</p></div>
+          </div>
+          <div class="citation-layout">
+            <div class="citation-editor-card">
+              <div class="editor-top"><label for="citation-text">Document or passage</label><button class="text-button" data-action="citation-example">Load example</button></div>
+              <textarea id="citation-text" maxlength="50000" placeholder="Paste legal writing with citations such as 347 U.S. 483, 1 Cal. 4th 1, 42 U.S.C. § 1983, or 34 C.F.R. § 300.320…"></textarea>
+              <div class="editor-bottom"><span id="citation-char-count">0 / 50,000</span><button class="button primary" data-action="verify-citations"><svg class="icon"><use href="#i-check"/></svg> Check citations</button></div>
+            </div>
+            <aside class="supported-card"><h3>Supported formats</h3><div><span class="format-badge">U.S.</span><p><strong>U.S. Reports</strong><br>Example: 347 U.S. 483</p></div><div><span class="format-badge">State</span><p><strong>State reporters</strong><br>Example: 1 Cal. 4th 1</p></div><div><span class="format-badge">USC</span><p><strong>U.S. Code</strong><br>Example: 42 U.S.C. § 1983</p></div><div><span class="format-badge">CFR</span><p><strong>Current regulations</strong><br>Example: 34 C.F.R. § 300.320</p></div><p class="supported-note">Up to 20 citations per check. Always review the linked source.</p></aside>
+          </div>
+          <div id="citation-results"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="document-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="document-title">
+    <button class="modal-backdrop" data-action="close-modal" aria-label="Close document"></button>
+    <div class="modal-dialog document-dialog">
+      <button class="modal-close" data-action="close-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      <div id="document-content"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <button class="modal-backdrop" data-action="close-project-modal" aria-label="Close project form"></button>
+    <div class="modal-dialog project-dialog">
+      <button class="modal-close" data-action="close-project-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      <span class="section-kicker">NEW RESEARCH PROJECT</span>
+      <h2 id="project-modal-title">Create a project</h2>
+      <p>Group the authorities and notes for a question, matter, or memo.</p>
+      <form id="project-form">
+        <label for="project-name">Project name</label>
+        <input id="project-name" required maxlength="100" placeholder="e.g. Fourth Amendment research">
+        <label for="project-description">Description <span>Optional</span></label>
+        <textarea id="project-description" maxlength="500" rows="3" placeholder="What are you trying to find out?"></textarea>
+        <div class="form-actions"><button type="button" class="button secondary" data-action="close-project-modal">Cancel</button><button type="submit" class="button primary">Create project</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>

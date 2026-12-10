@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: citelaw
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python scripts/fetch_corpus.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: CITELAW_CORPUS_DIR
+        value: /opt/render/project/src/corpus
+      - key: CITELAW_DATA_DIR
+        value: /var/data
+      - key: CITELAW_AI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: CITELAW_MODEL_FAST
+        value: openai/gpt-6.1-terra
+      - key: CITELAW_MODEL_DEEP
+        value: openai/gpt-6.1-sol
+      - key: CITELAW_MODEL_DRAFT
+        value: openai/gpt-6.1-sol
+      - key: CITELAW_MODEL_REVIEW
+        value: anthropic/claude-sonnet-5.5
+      - key: CITELAW_ADMIN_EMAIL
+        value: welch4920@gmail.com
+      - key: CITELAW_ADMIN_NAME
+        value: Marion Welch
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CITELAW_ADMIN_PASSWORD
+        sync: false
+      - key: CITELAW_CORPUS_URL
+        sync: false
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
