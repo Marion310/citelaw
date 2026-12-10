@@ -19,5 +19,10 @@ print("Downloading corpus…")
 urllib.request.urlretrieve(URL, archive)
 print("Extracting to", TARGET)
 with tarfile.open(archive, "r:gz") as tar:
-    tar.extractall(TARGET.parent)
+    tar.extractall(TARGET)
+nested = TARGET / "data"
+if nested.is_dir():
+    for child in nested.iterdir():
+        child.replace(TARGET / child.name)
+    nested.rmdir()
 print("Corpus ready:", TARGET)
